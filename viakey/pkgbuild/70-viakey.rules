@@ -1,0 +1,3 @@
+# Lets the logged-in user talk to the keyboard over VIA. Add a line per board.
+# YUNZII AL80 (wired)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="28e9", ATTRS{idProduct}=="30af", TAG+="uaccess"

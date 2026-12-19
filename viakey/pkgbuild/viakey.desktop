@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=viakey
+Comment=Remap and test a VIA keyboard
+Exec=viakey
+Icon=viakey
+Terminal=false
+Categories=Utility;
+StartupWMClass=viakey

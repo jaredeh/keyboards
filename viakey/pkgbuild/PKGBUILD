@@ -1,0 +1,24 @@
+pkgname=viakey
+pkgver=0.1.0
+pkgrel=7
+pkgdesc='Remap and test a VIA keyboard'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'wayland')
+makedepends=('gcc' 'make' 'wayland-protocols')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  ./bin/build
+}
+
+package() {
+  cd "$startdir/.."
+  install -Dm755 build/viakey "$pkgdir/usr/bin/viakey"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$startdir/70-viakey.rules" "$pkgdir/usr/lib/udev/rules.d/70-viakey.rules"
+  install -Dm644 "$startdir/viakey.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/viakey.svg"
+  install -Dm644 "$startdir/viakey.desktop" "$pkgdir/usr/share/applications/viakey.desktop"
+}

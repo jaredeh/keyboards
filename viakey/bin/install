@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+# -y skips the "Proceed with installation?" questions. sudo may still want a password.
+if [ "${1:-}" = "-y" ]; then
+    shift
+    set -- --noconfirm "$@"
+fi
+"$ROOT/bin/build"
+cd "$ROOT/pkgbuild"
+exec makepkg -fsi "$@"

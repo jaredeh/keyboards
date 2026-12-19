@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="Chip.qml">Chip.qml</file>
+        <file alias="FullBoard.qml">FullBoard.qml</file>
+        <file alias="ScreenPane.qml">ScreenPane.qml</file>
+    </qresource>
+</RCC>
